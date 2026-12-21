@@ -2805,16 +2805,12 @@
                     <div>
                         <div class="section-eyebrow">Yojeomlog Blog</div>
                         <h2 class="section-title"><span data-brand="name">요점로그</span> 블로그 칼럼</h2>
-                        <p class="section-desc">카테고리별로 핵심만 정리한 가이드 글을 확인해 보세요. (<code>SITE_CONFIG.blogPosts</code>에서 쉽게 교체 가능)</p>
+                        <p class="section-desc">요점로그 블로그의 최신 정책·생활·세무 핵심 정리글이 자동으로 표시됩니다.</p>
                     </div>
+                    <div class="shorts-status" id="blogSyncStatus" aria-live="polite">최신 글 불러오는 중...</div>
                 </div>
 
-                <div class="tab-bar" role="tablist" aria-label="블로그 카테고리 필터" id="blogCategoryTabs">
-                    <button type="button" class="tab-btn active" data-blog-cat="전체" onclick="filterBlogPosts('전체', this)">전체</button>
-                    <button type="button" class="tab-btn" data-blog-cat="주거·정책" onclick="filterBlogPosts('주거·정책', this)">주거·정책</button>
-                    <button type="button" class="tab-btn" data-blog-cat="세무·연말정산" onclick="filterBlogPosts('세무·연말정산', this)">세무·연말정산</button>
-                    <button type="button" class="tab-btn" data-blog-cat="생활·금융" onclick="filterBlogPosts('생활·금융', this)">생활·금융</button>
-                </div>
+                <div class="tab-bar" role="tablist" aria-label="블로그 카테고리 필터" id="blogCategoryTabs"></div>
 
                 <div class="blog-grid" id="blogPostGrid"></div>
 
@@ -2912,49 +2908,35 @@
             storageKeys: {
                 floorplan: 'yojeomlog_floorplan_v1'
             },
-            // 추후 각 칼럼의 url을 개별 포스팅 URL로 교체하면 해당 글로 직접 연결됩니다.
+            blogFeedMaxResults: 6,
             blogPosts: [
                 {
-                    category: '주거·정책',
-                    title: '주택 취득세 계산 전 꼭 확인할 주택 수·85㎡ 농특세 기준 정리',
-                    summary: '1주택·다주택·조정대상지역별 기본세율과 지방교육세, 농어촌특별세 부과 조건을 한눈에 정리했습니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com' // 개별 글 발행 후 교체 가능
+                    category: '청년·정책',
+                    title: '서울시 청년 AI 성장권 50만 명 지원 대상·신청 방법과 일정 (1998~2008년생, 1년 무료)',
+                    summary: '1998~2008년생 서울 청년 대상 유료 AI 계정·교육 1년 무료 지원의 우선접수·본접수 일정과 신청 방법을 정리했습니다.',
+                    date: '2026-12-21',
+                    url: 'https://yojeomlog.blogspot.com/2026/12/blog-post_63.html'
                 },
                 {
-                    category: '주거·정책',
-                    title: '전월세 전환율과 계약 갱신 시 보증금·월세 비교 체크리스트',
-                    summary: '월세 환산액 계산법과 계약 시 확인해야 할 특약·등기부등본 체크 포인트를 요약했습니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com'
-                },
-                {
-                    category: '세무·연말정산',
-                    title: '프리랜서 3.3% 종합소득세 환급 구조와 단순경비율 이해하기',
-                    summary: '원천징수된 3.3% 세액과 결정세액의 차이를 이해하고, 환급 가능성을 스스로 가늠하는 방법을 담았습니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com'
+                    category: '금융·생활',
+                    title: '통합 부채증명서 발급 방법·수수료 5,000원·주의사항 (12월 21일 시행)',
+                    summary: '전 금융권 통합 부채증명서 발급 절차와 수수료, 신청 전 확인해야 할 주의사항을 핵심만 요약했습니다.',
+                    date: '2026-12-21',
+                    url: 'https://yojeomlog.blogspot.com/2026/12/blog-post_21.html'
                 },
                 {
                     category: '세무·연말정산',
-                    title: '1세대 1주택 양도소득세 12억 비과세와 장기보유특별공제 핵심',
-                    summary: '12억 초과분 양도차익 안분 계산 방식과 공동명의 시 기본공제·세율 구간 분산 효과를 정리했습니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com'
+                    title: '2026 연말정산 12월 31일까지 꼭 챙길 5가지 체크리스트 및 변경 기준',
+                    summary: '연말 마감 전 공제 한도 점검 항목과 2026년 귀속 연말정산에서 달라진 주요 기준을 한눈에 확인하세요.',
+                    date: '2026-12-21',
+                    url: 'https://yojeomlog.blogspot.com/2026/12/year-end-tax-2026-checklist.html'
                 },
                 {
-                    category: '생활·금융',
-                    title: '대출 상환 방식 비교: 원리금균등 vs 원금균등, 나에게 맞는 선택',
-                    summary: '초기 납부 부담과 총 이자 차이를 비교해 자금 계획에 맞는 상환 방식을 선택하는 기준을 안내합니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com'
-                },
-                {
-                    category: '생활·금융',
-                    title: '이사 전 2D 가구 배치로 동선 실패 줄이는 실측 체크리스트',
-                    summary: '건축물현황도 발급 가능 대상 안내와 함께 줄자 실측·가구 배치 시 자주 놓치는 치수를 모았습니다.',
-                    date: '요점로그 가이드',
-                    url: 'https://yojeomlog.blogspot.com'
+                    category: '금융·생활',
+                    title: '고인(사망자) 자동납부 내역 일괄 조회 방법 (12월 21일 시행, 4,789개 금융사)',
+                    summary: '사망자 명의의 계좌·카드 자동납부 내역을 한 번에 조회하고 해지할 수 있는 일괄 조회 절차를 안내합니다.',
+                    date: '2026-12-21',
+                    url: 'https://yojeomlog.blogspot.com/2026/12/blog-post_844.html'
                 }
             ]
         };
@@ -4024,14 +4006,105 @@
         }
 
         /* =========================================================
-           8. 요점로그 블로그 칼럼 렌더링 & 필터
+           8. 요점로그 블로그 칼럼 자동 연동 (Blogger JSONP) & 필터
            ========================================================= */
-        function renderBlogPosts(category = '전체') {
+        let activeBlogPosts = Array.isArray(SITE_CONFIG.blogPosts) ? [...SITE_CONFIG.blogPosts] : [];
+        let activeBlogCategory = '전체';
+
+        function escapeBlogHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function stripHtmlToSummary(rawHtml, maxLen = 96) {
+            if (!rawHtml) return '';
+            const plain = String(rawHtml)
+                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/&nbsp;/gi, ' ')
+                .replace(/&amp;/gi, '&')
+                .replace(/&lt;/gi, '<')
+                .replace(/&gt;/gi, '>')
+                .replace(/&quot;/gi, '"')
+                .replace(/&#39;/gi, "'")
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!plain) return '';
+            return plain.length > maxLen ? `${plain.slice(0, maxLen).trim()}…` : plain;
+        }
+
+        function parseBloggerFeedEntries(data) {
+            const entries = data?.feed?.entry;
+            if (!Array.isArray(entries)) return [];
+            const maxItems = Number(SITE_CONFIG.blogFeedMaxResults) || 6;
+            const seen = new Set();
+            const parsed = [];
+
+            for (const entry of entries) {
+                const links = Array.isArray(entry.link) ? entry.link : [];
+                const altLink = links.find(l => l && l.rel === 'alternate' && l.href);
+                const url = altLink ? String(altLink.href).trim() : '';
+                const title = String(entry.title?.$t || '').trim();
+                if (!url || !title || seen.has(url)) continue;
+                seen.add(url);
+
+                const categories = Array.isArray(entry.category) ? entry.category : [];
+                const firstLabel = String(categories[0]?.term || '').trim() || '요점로그';
+                const pubDate = formatShortDate(entry.published?.$t || entry.updated?.$t);
+                const summary = stripHtmlToSummary(entry.summary?.$t || entry.content?.$t || '', 96)
+                    || '요점로그 블로그에서 핵심 내용을 확인해 보세요.';
+
+                parsed.push({
+                    category: firstLabel,
+                    title,
+                    summary,
+                    date: pubDate || '최신 글',
+                    url
+                });
+                if (parsed.length >= maxItems) break;
+            }
+            return parsed;
+        }
+
+        function renderBlogCategoryTabs(posts, currentCat = '전체') {
+            const tabBar = document.getElementById('blogCategoryTabs');
+            if (!tabBar) return;
+            const cats = ['전체'];
+            posts.forEach(p => {
+                if (p.category && !cats.includes(p.category)) cats.push(p.category);
+            });
+            const selected = cats.includes(currentCat) ? currentCat : '전체';
+            activeBlogCategory = selected;
+
+            tabBar.innerHTML = '';
+            cats.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `tab-btn${cat === selected ? ' active' : ''}`;
+                btn.setAttribute('data-blog-cat', cat);
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', cat === selected ? 'true' : 'false');
+                btn.textContent = cat;
+                btn.addEventListener('click', () => filterBlogPosts(cat, btn));
+                tabBar.appendChild(btn);
+            });
+        }
+
+        function renderBlogPosts(category = '전체', sourcePosts = activeBlogPosts) {
             const grid = document.getElementById('blogPostGrid');
             if (!grid) return;
-            const list = category === '전체'
-                ? SITE_CONFIG.blogPosts
-                : SITE_CONFIG.blogPosts.filter(p => p.category === category);
+            const posts = Array.isArray(sourcePosts) && sourcePosts.length > 0 ? sourcePosts : SITE_CONFIG.blogPosts;
+            activeBlogPosts = posts;
+            renderBlogCategoryTabs(posts, category);
+
+            const list = activeBlogCategory === '전체'
+                ? posts
+                : posts.filter(p => p.category === activeBlogCategory);
 
             grid.innerHTML = '';
             list.forEach(post => {
@@ -4041,11 +4114,11 @@
                 a.rel = 'noopener noreferrer';
                 a.className = 'blog-card';
                 a.innerHTML = `
-                    <span class="blog-cat">${post.category}</span>
-                    <h3>${post.title}</h3>
-                    <p>${post.summary}</p>
+                    <span class="blog-cat">${escapeBlogHtml(post.category)}</span>
+                    <h3>${escapeBlogHtml(post.title)}</h3>
+                    <p>${escapeBlogHtml(post.summary)}</p>
                     <div class="blog-card-foot">
-                        <span>${post.date}</span>
+                        <span>${escapeBlogHtml(post.date)}</span>
                         <span class="go">읽기 ↗</span>
                     </div>
                 `;
@@ -4054,9 +4127,66 @@
         }
 
         function filterBlogPosts(category, btnEl) {
-            document.querySelectorAll('#blogCategoryTabs .tab-btn').forEach(b => b.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            renderBlogPosts(category);
+            activeBlogCategory = category || '전체';
+            document.querySelectorAll('#blogCategoryTabs .tab-btn').forEach(b => {
+                const isActive = b === btnEl || b.getAttribute('data-blog-cat') === activeBlogCategory;
+                b.classList.toggle('active', isActive);
+                b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            renderBlogPosts(activeBlogCategory, activeBlogPosts);
+        }
+
+        function loadLatestBlogPosts() {
+            const status = document.getElementById('blogSyncStatus');
+            const maxResults = Number(SITE_CONFIG.blogFeedMaxResults) || 6;
+            const blogBase = String(SITE_CONFIG.blogUrl || 'https://yojeomlog.blogspot.com').replace(/\/+$/, '');
+            const cbName = `__yojeomlogBlogFeed_${Date.now()}`;
+            let settled = false;
+            let scriptEl = null;
+
+            const cleanup = () => {
+                if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+                try { delete window[cbName]; } catch { window[cbName] = undefined; }
+            };
+
+            const fallback = () => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                renderBlogPosts('전체', SITE_CONFIG.blogPosts);
+                if (status) status.textContent = '주요 발행 글 표시 중';
+            };
+
+            const timer = setTimeout(fallback, 6500);
+
+            window[cbName] = (data) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                cleanup();
+                const parsed = parseBloggerFeedEntries(data);
+                if (parsed.length > 0) {
+                    renderBlogPosts('전체', parsed);
+                    if (status) status.textContent = `최신 글 ${parsed.length}개 자동 연동됨`;
+                } else {
+                    renderBlogPosts('전체', SITE_CONFIG.blogPosts);
+                    if (status) status.textContent = '주요 발행 글 표시 중';
+                }
+            };
+
+            try {
+                scriptEl = document.createElement('script');
+                scriptEl.async = true;
+                scriptEl.src = `${blogBase}/feeds/posts/default?alt=json-in-script&max-results=${encodeURIComponent(maxResults)}&callback=${encodeURIComponent(cbName)}`;
+                scriptEl.onerror = () => {
+                    clearTimeout(timer);
+                    fallback();
+                };
+                document.body.appendChild(scriptEl);
+            } catch (err) {
+                clearTimeout(timer);
+                fallback();
+            }
         }
 
         /* =========================================================
@@ -4564,6 +4694,7 @@
             renderPolicyCards();
             calcEcoMileage();
             renderBlogPosts('전체');
+            loadLatestBlogPosts();
             loadLatestShorts();
 
             const menuBtn = document.getElementById('mobileMenuBtn');
