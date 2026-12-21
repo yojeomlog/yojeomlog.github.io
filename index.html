@@ -1268,6 +1268,394 @@
                 padding: 18px;
             }
         }
+
+        /* =========================================================
+           정책·지원금 대상 간편 체크기 (2026~2027)
+           ========================================================= */
+        .policy-filter-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-xs);
+            margin-bottom: 22px;
+        }
+
+        .policy-filter-top {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .policy-label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .birth-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .birth-row input[type="number"] {
+            flex: 1;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        .region-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .region-pill {
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--text-sub);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .region-pill:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .region-pill.active {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        .policy-checks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .policy-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-page);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .policy-check:has(input:checked) {
+            border-color: var(--blue);
+            background: var(--bg-blue-soft);
+            color: var(--navy);
+        }
+
+        .policy-check input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue);
+            flex-shrink: 0;
+        }
+
+        .policy-summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .policy-count-text {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .policy-count-text span {
+            color: var(--blue);
+        }
+
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .policy-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .policy-card.matched {
+            border: 1.5px solid var(--blue);
+            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+        }
+
+        .policy-card.priority {
+            border-color: var(--success);
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+        }
+
+        .policy-card.dimmed {
+            opacity: 0.58;
+            background: var(--bg-page);
+        }
+
+        .policy-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .p-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .p-badge.match {
+            background: var(--blue);
+            color: #ffffff;
+        }
+
+        .p-badge.priority-badge {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .p-badge.common {
+            background: var(--bg-muted);
+            color: var(--navy);
+        }
+
+        .p-badge.unmatch {
+            background: var(--bg-muted);
+            color: var(--text-muted);
+        }
+
+        .policy-card h3 {
+            font-size: 1.04rem;
+            color: var(--navy-deep);
+            line-height: 1.35;
+        }
+
+        .policy-card p {
+            font-size: 0.87rem;
+            color: var(--text-sub);
+            line-height: 1.55;
+        }
+
+        .policy-meta {
+            font-size: 0.8rem;
+            color: var(--navy);
+            background: var(--bg-muted);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            line-height: 1.5;
+        }
+
+        .policy-card.matched .policy-meta {
+            background: var(--bg-blue-soft);
+        }
+
+        .policy-links {
+            margin-top: auto;
+            padding-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .p-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--navy);
+            transition: all 0.15s;
+        }
+
+        .p-link-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--bg-blue-soft);
+        }
+
+        .p-link-btn.primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #ffffff;
+        }
+
+        .p-link-btn.primary:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+        }
+
+        /* 에코마일리지 2027 시뮬레이터 */
+        .eco-sim-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .eco-sim-inputs {
+            padding: 24px;
+            border-right: 1px solid var(--border);
+        }
+
+        .eco-sim-inputs h3 {
+            font-size: 1.06rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .eco-sim-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .eco-row {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-page);
+            margin-bottom: 12px;
+        }
+
+        .eco-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .eco-row-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .eco-row-head label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .eco-row-head input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue);
+        }
+
+        .eco-row-val {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--blue);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .eco-row input[type="range"] {
+            width: 100%;
+            accent-color: var(--blue);
+        }
+
+        .eco-sim-result {
+            padding: 24px;
+            background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .eco-convert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .eco-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blue);
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 1024px) {
+            .policy-filter-top {
+                grid-template-columns: 1fr;
+            }
+            .policy-checks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .eco-sim-card {
+                grid-template-columns: 1fr;
+            }
+            .eco-sim-inputs {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .policy-checks-grid,
+            .policy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1288,6 +1676,7 @@
 
             <nav aria-label="주요 섹션 이동">
                 <ul class="nav-links" id="mainNav">
+                    <li><a href="#policy-checker">정책·지원금</a></li>
                     <li><a href="#tax-tools">세무·소득</a></li>
                     <li><a href="#realestate-tools">부동산·주거</a></li>
                     <li><a href="#floorplan-tool">가구 배치</a></li>
@@ -1312,6 +1701,7 @@
                 </p>
 
                 <div class="hero-meta">
+                    <span class="meta-pill">정책·지원금 체크기 (2026~2027)</span>
                     <span class="meta-pill">세무·소득 계산기 4종</span>
                     <span class="meta-pill">부동산·주거 계산기 4종</span>
                     <span class="meta-pill">2D 가구 배치 플래너 (PNG 저장)</span>
@@ -1339,6 +1729,138 @@
                         <h2>공식 조회 · 블로그</h2>
                         <p>세움터·정부24·실거래가 등 공공 사이트 및 요점로그 칼럼</p>
                     </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             1-2. 정책·지원금 대상 간편 체크기 (2026~2027)
+             ========================================================= -->
+        <section id="policy-checker" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="section-eyebrow">Policy & Support Checker</div>
+                        <h2 class="section-title">정책·지원금 대상 간편 체크기 (2026~2027)</h2>
+                        <p class="section-desc">출생연도·지역·상황을 선택하면 해당되는 주요 정책과 일정을 즉시 매칭합니다. 모든 판단은 브라우저 안에서만 처리됩니다.</p>
+                    </div>
+                </div>
+
+                <div class="policy-filter-box" aria-label="정책 대상 조건 필터">
+                    <div class="policy-filter-top">
+                        <div>
+                            <label class="policy-label" for="policyBirthYear">출생연도 (예: 1998~2009)</label>
+                            <div class="birth-row">
+                                <input type="number" id="policyBirthYear" min="1920" max="2026" placeholder="예: 2001" oninput="renderPolicyCards()" aria-label="출생연도 입력">
+                                <button type="button" class="btn-secondary" style="height:40px;" onclick="setPolicyBirthYear('')">전체</button>
+                            </div>
+                            <div class="preset-chips" style="margin-top:8px;">
+                                <button type="button" class="preset-chip" onclick="setPolicyBirthYear(2002)">2002년생</button>
+                                <button type="button" class="preset-chip" onclick="setPolicyBirthYear(2008)">2008년생</button>
+                                <button type="button" class="preset-chip" onclick="setPolicyBirthYear(2009)">2009년생</button>
+                                <button type="button" class="preset-chip" onclick="setPolicyBirthYear(1988)">1988년생</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="policy-label">거주 지역</span>
+                            <div class="region-pills" role="radiogroup" aria-label="거주 지역 선택">
+                                <button type="button" class="region-pill active" data-region="seoul" onclick="setPolicyRegion('seoul', this)">서울</button>
+                                <button type="button" class="region-pill" data-region="metro" onclick="setPolicyRegion('metro', this)">경기·인천(수도권)</button>
+                                <button type="button" class="region-pill" data-region="other" onclick="setPolicyRegion('other', this)">비수도권</button>
+                            </div>
+                            <span class="policy-label" style="margin-top:14px;">해당 상황 (다중 선택)</span>
+                            <div class="policy-checks-grid">
+                                <label class="policy-check"><input type="checkbox" id="chk_worker" onchange="renderPolicyCards()"><span>직장인(연말정산)</span></label>
+                                <label class="policy-check"><input type="checkbox" id="chk_car" onchange="syncCarWithEco(); renderPolicyCards();"><span>차량 보유</span></label>
+                                <label class="policy-check"><input type="checkbox" id="chk_mortgage" onchange="renderPolicyCards()"><span>주택담보대출 예정</span></label>
+                                <label class="policy-check"><input type="checkbox" id="chk_priorityYouth" onchange="renderPolicyCards()"><span>사회배려청년(기초·차상위·한부모·장애·보훈)</span></label>
+                                <label class="policy-check"><input type="checkbox" id="chk_kids" onchange="renderPolicyCards()"><span>초2 이하·대학생 자녀</span></label>
+                                <label class="policy-check"><input type="checkbox" id="chk_weekendCouple" onchange="renderPolicyCards()"><span>주말부부(월세)</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="policy-summary-bar">
+                        <div class="policy-count-text">현재 조건 매칭: <span id="policyMatchCount">0</span>건 / 전체 <span id="policyTotalCount">7</span>건</div>
+                        <div class="toolbar-group">
+                            <label class="check-row" style="height:36px; padding:0 12px;" for="policyShowAllToggle">
+                                <input type="checkbox" id="policyShowAllToggle" checked onchange="renderPolicyCards()">
+                                <span>전체 보기</span>
+                            </label>
+                            <button type="button" class="btn-secondary" style="height:36px;" onclick="resetPolicyFilters()">조건 초기화</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-grid" id="policyCardGrid"></div>
+
+                <!-- 에코마일리지 2027 예상 적립 시뮬레이터 -->
+                <div class="eco-sim-card" aria-label="에코마일리지 2027 예상 적립 시뮬레이터">
+                    <div class="eco-sim-inputs">
+                        <h3>서울시 에코마일리지 2027 예상 적립 시뮬레이터</h3>
+                        <p class="eco-sim-sub">체크 및 슬라이더로 연간 예상 적립금(최대 20만 원)을 간편하게 확인해 보세요.</p>
+
+                        <div class="eco-row">
+                            <div class="eco-row-head">
+                                <label for="eco_building_chk">
+                                    <input type="checkbox" id="eco_building_chk" checked onchange="calcEcoMileage()">
+                                    <span>건물 에너지 절감 (최대 10만 원)</span>
+                                </label>
+                                <span class="eco-row-val" id="eco_building_val">60,000 원</span>
+                            </div>
+                            <input type="range" id="eco_building_range" min="0" max="100000" step="10000" value="60000" oninput="onEcoSlider('building')" aria-label="건물 에코마일리지 예상 적립금">
+                        </div>
+
+                        <div class="eco-row">
+                            <div class="eco-row-head">
+                                <label for="eco_car_chk">
+                                    <input type="checkbox" id="eco_car_chk" onchange="calcEcoMileage()">
+                                    <span>승용차 주행거리 감축 (최대 5만 원)</span>
+                                </label>
+                                <span class="eco-row-val" id="eco_car_val">0 원</span>
+                            </div>
+                            <input type="range" id="eco_car_range" min="0" max="50000" step="10000" value="30000" oninput="onEcoSlider('car')" aria-label="승용차 에코마일리지 예상 적립금">
+                        </div>
+
+                        <div class="eco-row">
+                            <div class="eco-row-head">
+                                <label for="eco_green_chk">
+                                    <input type="checkbox" id="eco_green_chk" checked onchange="calcEcoMileage()">
+                                    <span>녹색실천 참여 (최대 5만 원)</span>
+                                </label>
+                                <span class="eco-row-val" id="eco_green_val">30,000 원</span>
+                            </div>
+                            <input type="range" id="eco_green_range" min="0" max="50000" step="5000" value="30000" oninput="onEcoSlider('green')" aria-label="녹색실천 에코마일리지 예상 적립금">
+                        </div>
+                    </div>
+
+                    <div class="eco-sim-result">
+                        <div class="result-hero">
+                            <div class="result-hero-label">
+                                <span>연간 예상 합산 적립금</span>
+                                <span class="result-badge" id="eco_badge">최대 20만 원</span>
+                            </div>
+                            <div class="result-hero-value" id="eco_total_val">90,000 원</div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="breakdown-table">
+                                <tbody>
+                                    <tr><td>건물 절감</td><td class="num" id="eco_tbl_building">60,000 원</td></tr>
+                                    <tr><td>승용차 감축</td><td class="num" id="eco_tbl_car">0 원</td></tr>
+                                    <tr><td>녹색실천</td><td class="num" id="eco_tbl_green">30,000 원</td></tr>
+                                    <tr class="total-row"><td>합계 (최대 20만 원)</td><td class="num" id="eco_tbl_total">90,000 원</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="eco-convert-tags">
+                            <span class="eco-tag">서울사랑상품권</span>
+                            <span class="eco-tag">온누리상품권</span>
+                            <span class="eco-tag">ETAX 지방세 납부</span>
+                        </div>
+                        <a href="https://ecomileage.seoul.go.kr" target="_blank" rel="noopener noreferrer" class="p-link-btn primary" style="justify-content:center;">에코마일리지 공식 사이트 바로가기 ↗</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -3433,6 +3955,231 @@
             }
         });
 
+
+        /* =========================================================
+           8-2. 정책·지원금 대상 간편 체크기 & 에코마일리지 시뮬레이터
+           ========================================================= */
+        const POLICY_ITEMS = [
+            {
+                id: 'seoul-ai-youth',
+                title: '서울시 청년 AI 성장권 50만 명 지원',
+                summary: '2027.2~2028.1(12개월) 동안 고성능 유료 AI 계정 및 실무 교육을 무료로 지원합니다.',
+                meta: '대상: 서울 거주 1998~2008년생 · 우선접수: 2026.12.21~2027.1.15 · 본접수: 2027.1.18~1.29',
+                officialLabel: '청년몽땅정보통',
+                officialUrl: 'https://youth.seoul.go.kr',
+                blogLabel: '요점로그 안내글',
+                blogUrl: 'https://yojeomlog.blogspot.com/2026/12/blog-post_63.html',
+                kind: 'conditional',
+                match: s => s.region === 'seoul' && s.birthYear !== null && s.birthYear >= 1998 && s.birthYear <= 2008,
+                isPriority: s => s.priorityYouth
+            },
+            {
+                id: 'first-pension-youth',
+                title: '청년 생애 첫 국민연금 보험료 지원',
+                summary: '생애 첫 국민연금 1개월분 보험료를 전액 지원합니다(약 4만 1,000~4만 2,000원). 본인 또는 부모가 대리 신청할 수 있습니다.',
+                meta: '대상: 2009년생 이상 · 시행일: 2027.1.1 · 신청: 본인·부모 대리',
+                officialLabel: '국민연금공단',
+                officialUrl: 'https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M3.do?menuId=MN24000938',
+                blogLabel: '',
+                blogUrl: '',
+                kind: 'conditional',
+                match: s => s.birthYear !== null && s.birthYear >= 2009
+            },
+            {
+                id: 'seoul-ecomileage',
+                title: '서울시 에코마일리지 (2027년 최대 20만 원)',
+                summary: '건물 최대 10만·승용차 최대 5만·녹색실천 최대 5만 원 적립 가능하며 서울사랑상품권·온누리상품권·ETAX로 전환됩니다.',
+                meta: '대상: 서울 거주 · 2027년 연간 최대 20만 원 (아래 시뮬레이터 참고)',
+                officialLabel: '에코마일리지 공식',
+                officialUrl: 'https://ecomileage.seoul.go.kr',
+                blogLabel: '',
+                blogUrl: '',
+                kind: 'conditional',
+                match: s => s.region === 'seoul'
+            },
+            {
+                id: 'year-end-tax-2026',
+                title: '2026 귀속 연말정산 신규·확대 공제',
+                summary: '초2 이하 예체능 학원비 15%, 대학생 등록금 소득요건 폐지, 주말부부 월세 각자 공제(합산 연 1,000만 원), 고향사랑기부금 10~20만 원 44%.',
+                meta: '대상: 직장인(연말정산)·초2 이하/대학생 자녀·주말부부(월세)',
+                officialLabel: '',
+                officialUrl: '',
+                blogLabel: '요점로그 체크리스트',
+                blogUrl: 'https://yojeomlog.blogspot.com/2026/12/year-end-tax-2026-checklist.html',
+                kind: 'conditional',
+                match: s => s.worker || s.kids || s.weekendCouple
+            },
+            {
+                id: 'movein-online-bank',
+                title: '전입세대확인서 은행 온라인 연계 (7곳)',
+                summary: '시중 5대 은행 + 토스뱅크 + 경남은행(12/18~)에서 온라인 연계됩니다. 개인 직접 발급은 주민센터 방문이 필수입니다.',
+                meta: '대상: 주택담보대출 예정자 · 은행 연계 7곳 확대',
+                officialLabel: '정부24 안내',
+                officialUrl: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000305',
+                blogLabel: '',
+                blogUrl: '',
+                kind: 'conditional',
+                match: s => s.mortgage
+            },
+            {
+                id: 'integrated-debt-cert',
+                title: '통합 부채증명서 발급 서비스',
+                summary: '여러 금융기관의 부채증명서를 통합으로 발급받을 수 있는 서비스입니다. 2026.12.21 시행, 수수료 5,000원.',
+                meta: '구분: 상시·공통 참고 · 시행일: 2026.12.21 · 수수료: 5,000원',
+                officialLabel: '',
+                officialUrl: '',
+                blogLabel: '요점로그 안내글',
+                blogUrl: 'https://yojeomlog.blogspot.com/2026/12/blog-post_21.html',
+                kind: 'common',
+                match: () => true
+            },
+            {
+                id: 'deceased-autopay',
+                title: '고인 명의 자동납부 일괄 조회',
+                summary: '상속 절차를 돕기 위한 일괄 조회 서비스입니다. 가족관계증명서(3개월 이내)가 필요하며 신용카드 자동납부는 제외됩니다.',
+                meta: '구분: 상시·공통 참고 · 시행일: 2026.12.21 · 신용카드 자동납부 제외',
+                officialLabel: '',
+                officialUrl: '',
+                blogLabel: '요점로그 안내글',
+                blogUrl: 'https://yojeomlog.blogspot.com/2026/12/blog-post_844.html',
+                kind: 'common',
+                match: () => true
+            }
+        ];
+
+        let policyRegion = 'seoul';
+
+        function setPolicyRegion(region, btnEl) {
+            policyRegion = region;
+            document.querySelectorAll('.region-pill').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderPolicyCards();
+        }
+
+        function setPolicyBirthYear(year) {
+            const inp = document.getElementById('policyBirthYear');
+            if (inp) inp.value = year === '' ? '' : String(year);
+            renderPolicyCards();
+        }
+
+        function getPolicyState() {
+            const rawY = document.getElementById('policyBirthYear').value.trim();
+            const parsedY = rawY === '' ? null : Number(rawY);
+            const birthYear = (parsedY !== null && Number.isFinite(parsedY) && parsedY >= 1900 && parsedY <= 2030) ? Math.floor(parsedY) : null;
+            return {
+                birthYear,
+                region: policyRegion,
+                worker: document.getElementById('chk_worker').checked,
+                car: document.getElementById('chk_car').checked,
+                mortgage: document.getElementById('chk_mortgage').checked,
+                priorityYouth: document.getElementById('chk_priorityYouth').checked,
+                kids: document.getElementById('chk_kids').checked,
+                weekendCouple: document.getElementById('chk_weekendCouple').checked
+            };
+        }
+
+        function resetPolicyFilters() {
+            document.getElementById('policyBirthYear').value = '';
+            policyRegion = 'seoul';
+            document.querySelectorAll('.region-pill').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-region') === 'seoul');
+            });
+            ['chk_worker','chk_car','chk_mortgage','chk_priorityYouth','chk_kids','chk_weekendCouple'].forEach(id => {
+                document.getElementById(id).checked = false;
+            });
+            document.getElementById('policyShowAllToggle').checked = true;
+            syncCarWithEco();
+            renderPolicyCards();
+        }
+
+        function renderPolicyCards() {
+            const grid = document.getElementById('policyCardGrid');
+            if (!grid) return;
+
+            const state = getPolicyState();
+            const showAll = document.getElementById('policyShowAllToggle').checked;
+
+            const evaluated = POLICY_ITEMS.map(item => ({
+                item,
+                matched: Boolean(item.match(state)),
+                priority: Boolean(item.isPriority && item.isPriority(state) && item.match(state))
+            }));
+
+            const matchCount = evaluated.filter(e => e.matched).length;
+            setText('policyMatchCount', String(matchCount));
+            setText('policyTotalCount', String(POLICY_ITEMS.length));
+
+            // 조건에 맞는 항목을 상단으로 정렬 (우선접수 > 일반 매칭 > 상시 공통 > 미매칭)
+            evaluated.sort((a, b) => {
+                const score = e => (e.priority ? 3 : (e.matched && e.item.kind === 'conditional' ? 2 : (e.matched ? 1 : 0)));
+                return score(b) - score(a);
+            });
+
+            grid.innerHTML = '';
+            evaluated.forEach(({ item, matched, priority }) => {
+                if (!showAll && !matched) return;
+
+                const card = document.createElement('article');
+                card.className = 'policy-card ' + (priority ? 'matched priority' : (matched ? (item.kind === 'common' ? '' : 'matched') : 'dimmed'));
+
+                const badges = [];
+                if (priority) badges.push('<span class="p-badge priority-badge">우선접수 대상</span>');
+                if (item.kind === 'common') badges.push('<span class="p-badge common">상시·공통 참고</span>');
+                else if (matched) badges.push('<span class="p-badge match">조건 매칭</span>');
+                else badges.push('<span class="p-badge unmatch">조건 미해당</span>');
+
+                const links = [];
+                if (item.officialUrl) {
+                    links.push(`<a href="${item.officialUrl}" target="_blank" rel="noopener noreferrer" class="p-link-btn primary">${item.officialLabel} ↗</a>`);
+                }
+                if (item.blogUrl) {
+                    links.push(`<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" class="p-link-btn">${item.blogLabel} ↗</a>`);
+                }
+
+                card.innerHTML = `
+                    <div class="policy-card-head">${badges.join('')}</div>
+                    <h3>${item.title}</h3>
+                    <p>${item.summary}</p>
+                    <div class="policy-meta">${item.meta}</div>
+                    <div class="policy-links">${links.join('')}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function syncCarWithEco() {
+            const hasCar = document.getElementById('chk_car').checked;
+            const carChk = document.getElementById('eco_car_chk');
+            if (carChk) {
+                carChk.checked = hasCar;
+                calcEcoMileage();
+            }
+        }
+
+        function onEcoSlider(type) {
+            const chk = document.getElementById(`eco_${type}_chk`);
+            const rng = document.getElementById(`eco_${type}_range`);
+            if (chk && rng) chk.checked = Number(rng.value) > 0;
+            calcEcoMileage();
+        }
+
+        function calcEcoMileage() {
+            const b = document.getElementById('eco_building_chk').checked ? Math.min(100000, parseNum(document.getElementById('eco_building_range').value)) : 0;
+            const c = document.getElementById('eco_car_chk').checked ? Math.min(50000, parseNum(document.getElementById('eco_car_range').value)) : 0;
+            const g = document.getElementById('eco_green_chk').checked ? Math.min(50000, parseNum(document.getElementById('eco_green_range').value)) : 0;
+            const total = Math.min(200000, b + c + g);
+
+            setText('eco_building_val', formatWon(b));
+            setText('eco_car_val', formatWon(c));
+            setText('eco_green_val', formatWon(g));
+            setText('eco_tbl_building', formatWon(b));
+            setText('eco_tbl_car', formatWon(c));
+            setText('eco_tbl_green', formatWon(g));
+            setText('eco_tbl_total', formatWon(total));
+            setText('eco_total_val', formatWon(total));
+            setText('eco_badge', total >= 200000 ? '최대 한도 달성' : '최대 20만 원');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             applySiteConfig();
             initTabs();
@@ -3448,6 +4195,8 @@
             calcLoan();
 
             initPlanner();
+            renderPolicyCards();
+            calcEcoMileage();
             renderBlogPosts('전체');
 
             const menuBtn = document.getElementById('mobileMenuBtn');
