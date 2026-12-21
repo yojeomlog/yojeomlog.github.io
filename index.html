@@ -1656,6 +1656,175 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* =========================================================
+           요점로그 최신 쇼츠 (자동 RSS 연동 · 9:16 카드)
+           ========================================================= */
+        .shorts-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blue);
+            background: var(--bg-blue-soft);
+            border: 1px solid var(--blue-border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .shorts-status.fallback {
+            color: var(--text-sub);
+            background: var(--bg-muted);
+            border-color: var(--border-strong);
+        }
+
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .shorts-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .shorts-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--blue-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .shorts-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: var(--navy-deep);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .shorts-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .shorts-media:hover img {
+            transform: scale(1.03);
+        }
+
+        .shorts-media iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .shorts-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.45) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shorts-play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.92);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            padding-left: 3px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.35);
+            cursor: pointer;
+        }
+
+        .shorts-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .shorts-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .shorts-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .shorts-foot {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .shorts-foot a {
+            color: var(--blue);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .shorts-foot a:hover {
+            text-decoration: underline;
+        }
+
+        @media (min-width: 1200px) {
+            .shorts-grid.dense {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .shorts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .shorts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1682,6 +1851,7 @@
                     <li><a href="#floorplan-tool">가구 배치</a></li>
                     <li><a href="#official-links">공식 조회</a></li>
                     <li><a href="#blog-section">블로그 칼럼</a></li>
+                    <li><a href="#shorts-section">쇼츠</a></li>
                     <li><a href="https://yojeomlog.blogspot.com" target="_blank" rel="noopener noreferrer" class="nav-blog-btn" data-link="blogUrl">블로그 ↗</a></li>
                 </ul>
             </nav>
@@ -2651,6 +2821,30 @@
                 <div class="blog-cta-wrap">
                     <a href="https://yojeomlog.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="height:44px; padding:0 22px; font-size:0.94rem;" data-link="blogUrl">
                         요점로그 블로그 전체 글 보기 ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6-2. 요점로그 최신 쇼츠 (YouTube RSS 자동 동기화)
+             ========================================================= -->
+        <section id="shorts-section" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="section-eyebrow">Yojeomlog Shorts</div>
+                        <h2 class="section-title"><span data-brand="name">요점로그</span> 최신 쇼츠</h2>
+                        <p class="section-desc">YouTube 공개 RSS 피드로 최신 영상(최대 6개)을 자동으로 불러옵니다. 카드를 클릭하면 외부 이동 없이 바로 재생됩니다.</p>
+                    </div>
+                    <span class="shorts-status" id="shortsSyncStatus">최신 피드 확인 중...</span>
+                </div>
+
+                <div class="shorts-grid" id="shortsGrid" aria-live="polite"></div>
+
+                <div class="blog-cta-wrap">
+                    <a href="https://www.youtube.com/@yojeomlog/shorts" target="_blank" rel="noopener noreferrer" class="btn-primary" style="height:44px; padding:0 22px; font-size:0.94rem;">
+                        요점로그 유튜브 채널 전체 보기 ↗
                     </a>
                 </div>
             </div>
@@ -3969,6 +4163,8 @@
                 officialUrl: 'https://youth.seoul.go.kr',
                 blogLabel: '요점로그 안내글',
                 blogUrl: 'https://yojeomlog.blogspot.com/2026/12/blog-post_63.html',
+                shortsLabel: '쇼츠로 보기',
+                shortsUrl: 'https://youtube.com/shorts/y5cmVy_syEs',
                 kind: 'conditional',
                 match: s => s.region === 'seoul' && s.birthYear !== null && s.birthYear >= 1998 && s.birthYear <= 2008,
                 isPriority: s => s.priorityYouth
@@ -4135,6 +4331,9 @@
                 if (item.blogUrl) {
                     links.push(`<a href="${item.blogUrl}" target="_blank" rel="noopener noreferrer" class="p-link-btn">${item.blogLabel} ↗</a>`);
                 }
+                if (item.shortsUrl) {
+                    links.push(`<a href="${item.shortsUrl}" target="_blank" rel="noopener noreferrer" class="p-link-btn" style="font-size:0.76rem; padding:6px 10px;">▶ ${item.shortsLabel || '쇼츠로 보기'}</a>`);
+                }
 
                 card.innerHTML = `
                     <div class="policy-card-head">${badges.join('')}</div>
@@ -4180,6 +4379,173 @@
             setText('eco_badge', total >= 200000 ? '최대 한도 달성' : '최대 20만 원');
         }
 
+
+        /* =========================================================
+           8-3. 요점로그 최신 쇼츠 (무료 RSS 자동 동기화 + 폴백)
+           ========================================================= */
+        const SHORTS_CONFIG = {
+            channelId: 'UCo-kUpmArpfhklNLaQ1pUcA',
+            maxItems: 6,
+            rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCo-kUpmArpfhklNLaQ1pUcA',
+            rss2jsonBase: 'https://api.rss2json.com/v1/api.json?rss_url=',
+            fallback: [
+                {
+                    id: 'y5cmVy_syEs',
+                    title: '서울시 청년 AI 성장권 50만 명 1년 무료 지원 대상 일정',
+                    pubDate: '2026-12-21',
+                    url: 'https://youtube.com/shorts/y5cmVy_syEs',
+                    thumb: 'https://i.ytimg.com/vi/y5cmVy_syEs/hqdefault.jpg'
+                }
+            ]
+        };
+
+        function extractYouTubeId(item) {
+            if (!item || typeof item !== 'object') return '';
+            const guid = String(item.guid || '');
+            const guidMatch = guid.match(/yt:video:([A-Za-z0-9_-]{11})/);
+            if (guidMatch) return guidMatch[1];
+
+            const link = String(item.link || '');
+            const linkMatch = link.match(/(?:\/shorts\/|[?&]v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (linkMatch) return linkMatch[1];
+
+            const thumb = String(item.thumbnail || '');
+            const thumbMatch = thumb.match(/\/vi\/([A-Za-z0-9_-]{11})\//);
+            if (thumbMatch) return thumbMatch[1];
+            return '';
+        }
+
+        function formatShortDate(raw) {
+            if (!raw) return '';
+            const d = String(raw).trim().slice(0, 10);
+            return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+        }
+
+        function parseRssShortsItems(data) {
+            if (!data || !Array.isArray(data.items)) return [];
+            const seen = new Set();
+            const parsed = [];
+            for (const item of data.items) {
+                const id = extractYouTubeId(item);
+                if (!id || seen.has(id)) continue;
+                seen.add(id);
+                parsed.push({
+                    id,
+                    title: String(item.title || '요점로그 쇼츠').trim(),
+                    pubDate: formatShortDate(item.pubDate),
+                    url: `https://youtube.com/shorts/${id}`,
+                    thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+                });
+                if (parsed.length >= SHORTS_CONFIG.maxItems) break;
+            }
+            return parsed;
+        }
+
+        function renderShortsCards(items, isFallback = false) {
+            const grid = document.getElementById('shortsGrid');
+            const status = document.getElementById('shortsSyncStatus');
+            if (!grid) return;
+
+            const list = (Array.isArray(items) && items.length > 0) ? items : SHORTS_CONFIG.fallback;
+            grid.classList.toggle('dense', list.length >= 4);
+            grid.innerHTML = '';
+
+            list.forEach(video => {
+                const card = document.createElement('article');
+                card.className = 'shorts-card';
+
+                const media = document.createElement('div');
+                media.className = 'shorts-media';
+                media.setAttribute('role', 'button');
+                media.setAttribute('tabindex', '0');
+                media.setAttribute('aria-label', `${video.title} 재생`);
+                media.innerHTML = `
+                    <img src="${video.thumb}" alt="${video.title.replace(/"/g, '&quot;')}" loading="lazy">
+                    <span class="shorts-badge">Shorts</span>
+                    <div class="shorts-play-overlay">
+                        <span class="shorts-play-btn" aria-hidden="true">▶</span>
+                    </div>
+                `;
+
+                const playEmbed = () => {
+                    if (media.querySelector('iframe')) return;
+                    const iframe = document.createElement('iframe');
+                    iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`;
+                    iframe.title = video.title;
+                    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    iframe.allowFullscreen = true;
+                    media.innerHTML = '';
+                    media.removeAttribute('role');
+                    media.style.cursor = 'default';
+                    media.appendChild(iframe);
+                };
+
+                media.addEventListener('click', playEmbed);
+                media.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        playEmbed();
+                    }
+                });
+
+                const body = document.createElement('div');
+                body.className = 'shorts-body';
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'shorts-title';
+                titleEl.textContent = video.title;
+
+                const foot = document.createElement('div');
+                foot.className = 'shorts-foot';
+                const dateEl = document.createElement('span');
+                dateEl.textContent = video.pubDate || '최신 영상';
+                const ext = document.createElement('a');
+                ext.href = video.url || `https://youtube.com/shorts/${video.id}`;
+                ext.target = '_blank';
+                ext.rel = 'noopener noreferrer';
+                ext.textContent = '유튜브에서 보기 ↗';
+
+                foot.appendChild(dateEl);
+                foot.appendChild(ext);
+                body.appendChild(titleEl);
+                body.appendChild(foot);
+                card.appendChild(media);
+                card.appendChild(body);
+                grid.appendChild(card);
+            });
+
+            if (status) {
+                if (isFallback) {
+                    status.textContent = '기본 추천 영상 표시 중';
+                    status.className = 'shorts-status fallback';
+                } else {
+                    status.textContent = `RSS 자동 연동됨 (${list.length}개)`;
+                    status.className = 'shorts-status';
+                }
+            }
+        }
+
+        function loadLatestShorts() {
+            // 1차로 기본 폴백을 먼저 렌더링해 로딩 지연/차단 시에도 빈 화면 방지
+            renderShortsCards(SHORTS_CONFIG.fallback, true);
+
+            if (typeof fetch !== 'function') return;
+            const endpoint = SHORTS_CONFIG.rss2jsonBase + encodeURIComponent(SHORTS_CONFIG.rssUrl);
+            fetch(endpoint)
+                .then(res => {
+                    if (!res.ok) throw new Error('RSS 응답 오류');
+                    return res.json();
+                })
+                .then(data => {
+                    const parsed = parseRssShortsItems(data);
+                    if (parsed.length > 0) {
+                        renderShortsCards(parsed, false);
+                    }
+                })
+                .catch(() => {
+                    // 네트워크·CORS·광고차단기 오류 시 폴백 유지
+                });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             applySiteConfig();
             initTabs();
@@ -4198,6 +4564,7 @@
             renderPolicyCards();
             calcEcoMileage();
             renderBlogPosts('전체');
+            loadLatestShorts();
 
             const menuBtn = document.getElementById('mobileMenuBtn');
             const nav = document.getElementById('mainNav');
