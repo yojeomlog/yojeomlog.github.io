@@ -11,7 +11,45 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="요점로그 도구 허브 | 생활 · 세무 · 부동산 무료 계산기 & 배치 플래너">
     <meta property="og:description" content="복잡한 세금·부동산 계산부터 2D 가구 배치 플래너, 공식 공공 조회까지. 로그인 없이 브라우저에서 바로 쓰는 요점로그 무료 도구 허브.">
-    <meta property="og:url" content="https://yojeomlog.blogspot.com">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#152c52">
+    <link rel="canonical" href="https://yojeomlog.github.io/">
+    <meta property="og:url" content="https://yojeomlog.github.io/">
+    <meta property="og:site_name" content="요점로그 도구 허브">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="요점로그 도구 허브 | 생활 · 세무 · 부동산 무료 계산기 &amp; 배치 플래너">
+    <meta name="twitter:description" content="복잡한 세금·부동산 계산부터 2D 가구 배치 플래너, 공식 공공 조회까지. 로그인 없이 브라우저에서 바로 쓰는 요점로그 무료 도구 허브.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://yojeomlog.github.io/#website",
+          "url": "https://yojeomlog.github.io/",
+          "name": "요점로그 도구 허브",
+          "alternateName": "요점로그 계산기",
+          "inLanguage": "ko-KR",
+          "description": "생활·세무·부동산 무료 계산기와 정책·지원금 체크기, 2D 가구 배치 플래너를 한곳에서 제공하는 도구 허브",
+          "publisher": {
+            "@type": "Organization",
+            "name": "요점로그",
+            "url": "https://yojeomlog.blogspot.com/"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://yojeomlog.github.io/#webpage",
+          "url": "https://yojeomlog.github.io/",
+          "name": "요점로그 도구 허브 | 생활 · 세무 · 부동산 무료 계산기 & 배치 플래너",
+          "isPartOf": { "@id": "https://yojeomlog.github.io/#website" },
+          "inLanguage": "ko-KR",
+          "about": ["세무 계산기", "부동산 계산기", "정책·지원금 체크기", "청년미래적금 계산기", "실손보험 전환 점검", "2D 가구 배치 플래너"]
+        }
+      ]
+    }
+    </script>
 
     <!-- Pretendard Web Font (CDN 미연결 시 시스템 산세리프로 자동 폴백) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -497,6 +535,39 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 @media (max-width:860px){.ft27-grid{grid-template-columns:1fr}.ft27-card{padding:18px}}
 @media (max-width:620px){.ft27-row-2,.ft27-kpi-grid{grid-template-columns:1fr}}
 
+
+/* === v2.8 UI/UX 폴리시 (최근 도구 · 링크 복사 · 맨 위로 · 토스트 · 모바일 개선) === */
+.tool-cat-chips{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tool-cat-chips::-webkit-scrollbar{display:none}
+.hub-card{transition:transform 0.18s ease,box-shadow 0.18s ease,border-color 0.18s ease}
+.hub-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,0.09);border-color:#93c5fd}
+.hub-card.is-featured:hover{border-color:var(--blue)}
+.recent-tools-bar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.recent-tools-bar.has-items{display:flex}
+.recent-tools-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);white-space:nowrap;margin-right:2px}
+.recent-tool-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#f8fafc;border:1px solid var(--border);color:var(--text-main);font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.15s,border-color 0.15s,color 0.15s}
+.recent-tool-chip:hover{background:var(--bg-blue-soft);border-color:var(--blue-border);color:var(--blue)}
+.recent-tools-clear{margin-left:auto;border:none;background:transparent;color:var(--text-muted);font-size:0.75rem;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:6px}
+.recent-tools-clear:hover{color:var(--danger);background:var(--danger-soft)}
+.tool-search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:0.72rem;font-weight:700;color:var(--text-muted);background:var(--bg-muted);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 6px;pointer-events:none;line-height:1.3}
+.tool-search-wrap{position:relative}
+.tool-search-input{padding-right:38px}
+.tool-search-input:focus + .tool-search-kbd{opacity:0}
+.focus-share-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;color:var(--text-sub);font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.15s,border-color 0.15s,color 0.15s}
+.focus-share-btn:hover{background:var(--bg-blue-soft);border-color:var(--blue-border);color:var(--blue)}
+.focus-right-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.back-to-top-btn{position:fixed;right:20px;bottom:22px;z-index:120;width:44px;height:44px;border-radius:999px;border:1px solid var(--border-strong);background:rgba(255,255,255,0.95);color:var(--navy);box-shadow:0 8px 20px rgba(15,23,42,0.14);font-size:1.15rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 0.2s ease,transform 0.2s ease,background 0.15s}
+.back-to-top-btn.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-top-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.yl-hub-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(14px);z-index:220;padding:10px 18px;border-radius:999px;background:#0f172a;color:#fff;font-size:0.86rem;font-weight:600;box-shadow:0 10px 26px rgba(15,23,42,0.28);opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;white-space:nowrap}
+.yl-hub-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){
+  .tool-search-kbd{display:none}
+  .focus-topbar-main{flex-wrap:wrap;gap:8px}
+  .focus-right-wrap{width:100%;justify-content:flex-start}
+  .back-to-top-btn{right:14px;bottom:16px;width:40px;height:40px}
+}
+
 </style>
 </head>
 <body data-view="home">
@@ -529,7 +600,7 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 </div>
 </header>
 <main id="top">
-<noscript><div style="max-width:1180px;margin:12px auto 0;padding:12px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e;font-size:0.88rem;font-weight:600;">이 브라우저/미리보기에서는 JavaScript가 비활성화되어 있습니다. 압축을 푼 뒤 Chrome·Edge·Safari 등 일반 브라우저에서 index.html을 열면 모든 계산기·필터가 정상 작동합니다.</div></noscript>
+<noscript><div style="max-width:1180px;margin:12px auto 0;padding:12px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e;font-size:0.88rem;font-weight:600;">이 브라우저/미리보기에서는 JavaScript가 비활성화되어 있습니다. Chrome·Edge·Safari 등 일반 브라우저에서 JavaScript를 켜고 접속하면 모든 계산기·필터가 정상 작동합니다.</div></noscript>
 <!-- =========================================================
 1. 히어로 + 빠른 이동 카드
 ========================================================= -->
@@ -546,6 +617,7 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <div class="tool-search-wrap">
 <span class="tool-search-icon" aria-hidden="true">🔎</span>
 <input type="search" id="toolFinderInput" class="tool-search-input" placeholder="도구 검색 (예: 청년미래적금, 실손, 버팀목, 양도세, 평면도, LH)" oninput="renderToolHubCards()" aria-label="도구 빠른 검색">
+<span class="tool-search-kbd" aria-hidden="true">/</span>
 </div>
 <div class="tool-cat-chips" id="toolCatChips" role="tablist" aria-label="도구 카테고리">
 <button type="button" class="tool-cat-chip active" data-tool-cat="all" onclick="setToolFinderCat('all', this)">전체</button>
@@ -556,6 +628,8 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <button type="button" class="tool-cat-chip" data-tool-cat="official" onclick="setToolFinderCat('official', this)">공식조회</button>
 </div>
 </div>
+</div>
+<div class="recent-tools-bar" id="recentToolsBar" aria-label="최근 열어본 도구"></div>
 </div>
 </div>
 </section>
@@ -603,9 +677,12 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <button type="button" class="focus-back-btn" onclick="goHomeHub()">← 전체 도구</button>
 <span id="focusCurrentToolName" class="focus-current-title">도구 보기</span>
 </div>
+<div class="focus-right-wrap">
+<button type="button" class="focus-share-btn" id="focusShareBtn" onclick="copyCurrentToolLink()" title="이 도구 바로가기 주소 복사">🔗 링크 복사</button>
 <div class="focus-quick-actions" id="focusQuickActions">
 <button type="button" class="focus-action-btn" id="focusResetBtn" onclick="triggerActiveToolReset()">초기화</button>
 <button type="button" class="focus-action-btn primary" id="focusCopyBtn" onclick="triggerActiveToolCopy()">결과 요약 복사</button>
+</div>
 </div>
 </div>
 <div class="focus-siblings" id="focusSiblingChips" aria-label="같은 카테고리 다른 도구"></div>
@@ -5643,5 +5720,172 @@ renderFreelancerTax2027();
 }
 
 </script>
+
+<button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="맨 위로 이동" title="맨 위로">↑</button>
+<div class="yl-hub-toast" id="ylHubToast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var RECENT_KEY = 'yl_hub_recent_v1';
+  var MAX_RECENT = 4;
+  var toastTimer = null;
+
+  function showHubToast(msg) {
+    var el = document.getElementById('ylHubToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('is-show');
+    }, 2200);
+  }
+  window.showHubToast = showHubToast;
+
+  function readRecentTools() {
+    try {
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecentTool(toolId) {
+    if (!toolId || typeof TOOL_DIRECTORY === 'undefined') return;
+    var tool = TOOL_DIRECTORY.find(function (t) { return t.id === toolId && !t.isHomeAnchor; });
+    if (!tool) return;
+    try {
+      var list = readRecentTools().filter(function (id) { return id !== toolId; });
+      list.unshift(toolId);
+      list = list.slice(0, MAX_RECENT);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+      renderRecentTools();
+    } catch (e) {}
+  }
+
+  function renderRecentTools() {
+    var bar = document.getElementById('recentToolsBar');
+    if (!bar || typeof TOOL_DIRECTORY === 'undefined') return;
+    var ids = readRecentTools();
+    var valid = ids
+      .map(function (id) { return TOOL_DIRECTORY.find(function (t) { return t.id === id && !t.isHomeAnchor; }); })
+      .filter(Boolean);
+    if (!valid.length) {
+      bar.classList.remove('has-items');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.innerHTML = '';
+    var label = document.createElement('span');
+    label.className = 'recent-tools-label';
+    label.textContent = '최근 열어본 도구';
+    bar.appendChild(label);
+
+    valid.forEach(function (t) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-tool-chip';
+      btn.textContent = (t.icon ? t.icon + ' ' : '') + t.name;
+      btn.onclick = function () {
+        if (typeof openToolView === 'function') openToolView(t.id, true);
+      };
+      bar.appendChild(btn);
+    });
+
+    var clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'recent-tools-clear';
+    clearBtn.textContent = '비우기';
+    clearBtn.onclick = function () {
+      try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+      renderRecentTools();
+    };
+    bar.appendChild(clearBtn);
+    bar.classList.add('has-items');
+  }
+
+  window.copyCurrentToolLink = function () {
+    var id = (typeof currentActiveToolId !== 'undefined' && currentActiveToolId) ? currentActiveToolId : '';
+    var base = (location.origin && location.origin !== 'null' && /^https?:/.test(location.origin))
+      ? (location.origin + location.pathname)
+      : 'https://yojeomlog.github.io/';
+    var url = id ? (base + '#' + id) : base;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(function () {
+        showHubToast('이 도구 링크를 복사했어요.');
+      }).catch(function () {
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  };
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showHubToast('이 도구 링크를 복사했어요.');
+    } catch (e) {
+      showHubToast('주소창의 링크를 직접 복사해 주세요.');
+    }
+  }
+
+  // Wrap openToolView to track recent tools without modifying existing logic
+  if (typeof window.openToolView === 'function') {
+    var origOpen = window.openToolView;
+    window.openToolView = function (toolId, updateHash) {
+      origOpen.apply(this, arguments);
+      saveRecentTool(toolId);
+    };
+  }
+
+  // Keyboard shortcuts: `/` focuses search on home, `Escape` clears search or returns home
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var inInput = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !inInput && document.body.getAttribute('data-view') !== 'tool') {
+      var search = document.getElementById('toolFinderInput');
+      if (search) {
+        e.preventDefault();
+        search.focus();
+      }
+    } else if (e.key === 'Escape') {
+      var s = document.getElementById('toolFinderInput');
+      if (document.body.getAttribute('data-view') === 'home' && s && s.value) {
+        s.value = '';
+        if (typeof renderToolHubCards === 'function') renderToolHubCards();
+        s.blur();
+      }
+    }
+  });
+
+  // Back to top button visibility
+  var topBtn = document.getElementById('backToTopBtn');
+  if (topBtn) {
+    topBtn.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    window.addEventListener('scroll', function () {
+      topBtn.classList.toggle('is-visible', (window.scrollY || window.pageYOffset || 0) > 360);
+    }, { passive: true });
+  }
+
+  // Initial render
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderRecentTools);
+  } else {
+    renderRecentTools();
+  }
+})();
+</script>
+
 </body>
 </html>
