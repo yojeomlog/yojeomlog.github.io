@@ -915,6 +915,92 @@ html[data-theme="dark"] .tool-focus-section .tab-btn.active{background:var(--bra
   .yl-live-text{font-size:0.81rem}
 }
 
+
+/* === v4.1 Dark Mode Complete Fix (All 17 Calculators, Buttons, Badges, Banners, Tables) === */
+/* 1) Every element that used var(--navy)/var(--navy-deep) as a DARK background */
+html[data-theme="dark"] .result-hero{background:linear-gradient(135deg,#173257 0%,#1d4b82 100%)!important;color:#f8fafc!important;border:1px solid rgba(86,178,236,0.32)!important}
+html[data-theme="dark"] .result-hero *{color:#f8fafc!important}
+html[data-theme="dark"] .result-hero .result-hero-label,
+html[data-theme="dark"] .result-hero .rh-label{color:#bae6fd!important}
+html[data-theme="dark"] .result-hero .result-hero-sub,
+html[data-theme="dark"] .result-hero .rh-sub{color:#cbd5e1!important}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .ft27-btn,
+html[data-theme="dark"] .p-link-btn,
+html[data-theme="dark"] .focus-back-btn,
+html[data-theme="dark"] .modal-close,
+html[data-theme="dark"] .mobile-menu-btn,
+html[data-theme="dark"] .back-to-top-btn{background:#1d3152!important;color:#e2e8f0!important;border:1px solid #35507a!important}
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] .ft27-btn:hover,
+html[data-theme="dark"] .p-link-btn:hover,
+html[data-theme="dark"] .focus-back-btn:hover{background:#274470!important;color:#fff!important;border-color:#56b2ec!important}
+html[data-theme="dark"] .p-link-btn.primary{background:#2989c8!important;border-color:#2989c8!important;color:#fff!important}
+
+html[data-theme="dark"] .info-banner{background:#162b4a!important;color:#e2e8f0!important;border:1px solid rgba(86,178,236,0.28)!important}
+html[data-theme="dark"] .blog-cat,
+html[data-theme="dark"] .p-badge.common,
+html[data-theme="dark"] .ft27-status{background:#1f3d66!important;color:#bae6fd!important;border:1px solid rgba(86,178,236,0.32)!important}
+html[data-theme="dark"] .toast{background:#0f1d33!important;color:#f8fafc!important;border:1px solid #314669!important}
+html[data-theme="dark"] .policy-check:has(input:checked){background:#173257!important;border-color:#56b2ec!important;color:#f8fafc!important}
+html[data-theme="dark"] .ft27-table thead th{background:#172a47!important;color:#f1f5f9!important;border-color:#2c4368!important}
+html[data-theme="dark"] .shorts-media{background:#0f1b30!important}
+html[data-theme="dark"] .signal-badge{background:#1f3d66!important;color:#e0f2fe!important;border-color:rgba(86,178,236,0.35)!important}
+
+/* 2) Every hardcoded white/light card, info box, KPI box, note, table, modal across ALL calculators */
+html[data-theme="dark"] .calc-results,
+html[data-theme="dark"] .v24-info-card,
+html[data-theme="dark"] .v24-kpi-card,
+html[data-theme="dark"] .v24-note-box,
+html[data-theme="dark"] .v24-table-wrap,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .planner-main,
+html[data-theme="dark"] .planner-toolbar,
+html[data-theme="dark"] .eco-sim-result,
+html[data-theme="dark"] .signal-box,
+html[data-theme="dark"] .policy-card,
+html[data-theme="dark"] .housing-card,
+html[data-theme="dark"] .disclaimer-note,
+html[data-theme="dark"] .ref-disclaimer,
+html[data-theme="dark"] .btn-furn,
+html[data-theme="dark"] .region-pill,
+html[data-theme="dark"] .hub-empty-reset{background:#122038!important;color:#e2e8f0!important;border-color:#263b5e!important}
+
+html[data-theme="dark"] .v24-info-card.highlight,
+html[data-theme="dark"] .v24-kpi-card.is-accent,
+html[data-theme="dark"] .policy-card.matched,
+html[data-theme="dark"] .policy-card.priority,
+html[data-theme="dark"] .signal-box.is-compare,
+html[data-theme="dark"] .signal-box.is-switch{background:#152c4a!important;border-color:rgba(86,178,236,0.42)!important;color:#f1f5f9!important}
+
+html[data-theme="dark"] .v24-info-card.pending,
+html[data-theme="dark"] .v24-kpi-card.is-pending,
+html[data-theme="dark"] .v24-note-box.amber,
+html[data-theme="dark"] .p-badge.status-pending,
+html[data-theme="dark"] .v24-status-pill.pending{background:rgba(245,158,11,0.14)!important;border-color:rgba(251,191,36,0.38)!important;color:#fde68a!important}
+
+html[data-theme="dark"] .housing-card.is-warn{background:rgba(245,158,11,0.12)!important;border-color:rgba(251,191,36,0.36)!important;color:#fde68a!important}
+html[data-theme="dark"] .housing-card.is-no{background:rgba(239,68,68,0.12)!important;border-color:rgba(248,113,113,0.36)!important;color:#fecaca!important}
+
+html[data-theme="dark"] .v24-status-pill.info,
+html[data-theme="dark"] .p-badge.status-news,
+html[data-theme="dark"] .p-badge.year-badge,
+html[data-theme="dark"] .eco-tag{background:rgba(41,137,200,0.18)!important;border-color:rgba(86,178,236,0.35)!important;color:#bae6fd!important}
+
+html[data-theme="dark"] .v24-table th{background:#172a47!important;color:#f1f5f9!important;border-color:#263b5e!important}
+html[data-theme="dark"] .v24-table td{color:#cbd5e1!important;border-color:#22324f!important}
+html[data-theme="dark"] .v24-table tr.is-selected{background:#173257!important}
+html[data-theme="dark"] .direction-btn.active{background:#2989c8!important;color:#fff!important;border-color:#2989c8!important}
+html[data-theme="dark"] .nav-links{background:#0f1d33!important;border-color:#263b5e!important}
+@media (min-width:961px){html[data-theme="dark"] .nav-links{background:transparent!important;border:none!important}}
+
+/* Youth Future / Breakdown bar principal segment visible in dark mode */
+html[data-theme="dark"] .bar-principal,
+html[data-theme="dark"] [class*="principal"],
+html[data-theme="dark"] .stack-principal{background-color:#475569!important}
+
 </style>
 </head>
 <body data-view="home">
@@ -2685,7 +2771,7 @@ html[data-theme="dark"] .tool-focus-section .tab-btn.active{background:var(--bra
 생활·세무·부동산 정보를 핵심만 정리해 무료로 제공하는 개인 도구 허브입니다.
 모든 계산 결과와 2D 배치 결과는 <strong>참고용 모의 추정치</strong>이며 법적 효력을 갖지 않습니다. 실제 신고·계약 전에는 반드시 공식 기관 기준을 확인하세요.
 </p>
-<button type="button" class="footer-status-bar" onclick="openChangelog()" title="업데이트 내역 보기"><span class="footer-status-dot" aria-hidden="true"></span><span>최신 기준: 2026-12-29 · v4.0 업데이트 내역 보기</span></button>
+<button type="button" class="footer-status-bar" onclick="openChangelog()" title="업데이트 내역 보기"><span class="footer-status-dot" aria-hidden="true"></span><span>최신 기준: 2026-12-29 · v4.1 업데이트 내역 보기</span></button>
 </div>
 <div class="footer-actions" id="footerActions">
 <a href="https://yojeomlog.blogspot.com" target="_blank" rel="noopener noreferrer" class="footer-btn" data-link="blogUrl">블로그 ↗</a>
@@ -6624,6 +6710,13 @@ renderFreelancerTax2027();
       <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="닫기">×</button>
     </div>
     <div class="changelog-body">
+      <div class="cl-entry">
+        <div><span class="cl-ver">v4.1 다크모드 전수 보강 · 인쇄 면책 문구</span><span class="cl-date">2026-12-29</span></div>
+        <ul class="cl-list">
+          <li>17개 계산기 전체 다크모드 대비 점검 및 수정 (결과 박스·초기화 버튼·배지·표·안내 박스)</li>
+          <li>인쇄/PDF 출력 시 하단 참고용 면책 문구 및 출력일 자동 표시 추가</li>
+        </ul>
+      </div>
       <div class="cl-entry">
         <div><span class="cl-ver">v4.0 풀 업그레이드</span><span class="cl-date">2026-12-29</span></div>
         <ul class="cl-list">
