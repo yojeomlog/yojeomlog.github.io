@@ -568,9 +568,228 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
   .back-to-top-btn{right:14px;bottom:16px;width:40px;height:40px}
 }
 
+
+/* === v3.1 Yojeomlog Brand System (#152c52 Navy + #2989c8 Sky) · Clean Hero · Full Dark Mode === */
+:root{
+  --brand-navy:#152c52;
+  --brand-sky:#2989c8;
+  --brand-grad:linear-gradient(135deg,#152c52 0%,#1f5a96 52%,#2989c8 100%);
+  --surface-glass:rgba(255,255,255,0.92);
+  --card-shadow-hover:0 14px 30px rgba(21,44,82,0.10),0 2px 6px rgba(41,137,200,0.08);
+  --navy:#152c52;
+  --navy-deep:#0f203d;
+  --blue:#2989c8;
+  --blue-hover:#1f74ad;
+  --blue-border:#bae0f7;
+  --bg-blue-soft:#f0f7fc;
+}
+html[data-theme="dark"]{
+  --bg-page:#0b1322;
+  --bg-surface:#111d33;
+  --bg-muted:#182742;
+  --bg-blue-soft:#152a47;
+  --navy:#f1f5f9;
+  --navy-deep:#f8fafc;
+  --blue:#56b2ec;
+  --blue-hover:#389ee0;
+  --blue-border:rgba(86,178,236,0.34);
+  --text-main:#e2e8f0;
+  --text-sub:#a9b8cc;
+  --text-muted:#7d91ad;
+  --border:#22324f;
+  --border-strong:#314669;
+  --success:#34d399;
+  --success-soft:rgba(16,185,129,0.14);
+  --danger:#f87171;
+  --danger-soft:rgba(239,68,68,0.14);
+  --warning:#fbbf24;
+  --warning-soft:rgba(245,158,11,0.15);
+  --surface-glass:rgba(13,22,39,0.92);
+  --card-shadow-hover:0 16px 34px rgba(0,0,0,0.36),0 0 0 1px rgba(86,178,236,0.22);
+}
+
+/* Scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:200;background:linear-gradient(90deg,#152c52,#2989c8,#56b2ec);transition:width 0.08s linear;pointer-events:none}
+html[data-theme="dark"] .scroll-progress{background:linear-gradient(90deg,#2989c8,#56b2ec,#7dd3fc)}
+
+/* Header glass + utility controls */
+.site-header{background:var(--surface-glass)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)!important}
+.brand-logo{color:var(--navy)!important}
+.brand-sub{background:var(--bg-blue-soft)!important;color:var(--brand-navy)!important;border:1px solid var(--blue-border)}
+html[data-theme="dark"] .brand-sub{color:#7dd3fc!important}
+.nav-blog-btn{background:var(--brand-navy)!important;color:#fff!important;border-color:var(--brand-navy)!important}
+.nav-blog-btn:hover{background:#1e3f73!important;border-color:#1e3f73!important}
+html[data-theme="dark"] .nav-blog-btn{background:var(--brand-sky)!important;border-color:var(--brand-sky)!important;color:#fff!important}
+
+.header-utils{display:flex;align-items:center;gap:6px;margin-left:6px}
+.header-util-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg-surface);color:var(--text-sub);font-size:0.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.15s,border-color 0.15s,color 0.15s}
+.header-util-btn:hover{background:var(--bg-blue-soft);border-color:var(--blue-border);color:var(--blue)}
+.header-util-kbd{font-size:0.68rem;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--bg-muted);border:1px solid var(--border-strong);color:var(--text-muted);line-height:1.2}
+.theme-toggle-btn{width:34px;padding:0;font-size:1rem}
+
+/* Clean, calm Hero (NO dots, Yojeomlog navy/sky subtle wash) */
+.hero.hub-hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#f5f9fd 0%,#f8fafc 100%);
+  border-bottom:1px solid var(--border);
+  padding-bottom:32px;
+}
+html[data-theme="dark"] .hero.hub-hero{
+  background:linear-gradient(180deg,#0f1b30 0%,#0b1322 100%);
+  border-bottom-color:var(--border);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff!important;
+  color:var(--brand-navy)!important;
+  border:1px solid #d5e6f4!important;
+  box-shadow:0 2px 6px rgba(21,44,82,0.04);
+}
+html[data-theme="dark"] .hero-badge{
+  background:rgba(41,137,200,0.14)!important;
+  color:#bae6fd!important;
+  border-color:rgba(86,178,236,0.32)!important;
+  box-shadow:none;
+}
+.hero-title-accent{color:var(--brand-sky)}
+html[data-theme="dark"] .hero-title-accent{color:#56b2ec}
+
+/* Slim single-row 4-column Trust Strip */
+.hub-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0;width:100%}
+.trust-pill{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);box-shadow:0 1px 3px rgba(21,44,82,0.03);text-align:left;min-width:0}
+.trust-pill-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.98rem;background:var(--bg-blue-soft);flex-shrink:0}
+.trust-pill-val{font-size:0.86rem;font-weight:800;color:var(--navy);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trust-pill-lbl{font-size:0.73rem;color:var(--text-muted);font-weight:600;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Cards: brand-aligned light + rock-solid dark mode */
+.hub-card{position:relative;overflow:hidden;background:var(--bg-surface)!important;border:1px solid var(--border)!important;color:var(--text-main)!important;transition:transform 0.18s ease,box-shadow 0.18s ease,border-color 0.18s ease}
+.hub-card.is-featured{background:linear-gradient(180deg,#f7fbff 0%,#ffffff 100%)!important;border-color:#d2e5f6!important}
+.hub-card.is-featured::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#152c52,#2989c8)}
+.hub-card:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover);border-color:var(--blue-border)!important}
+.hub-card h3{color:var(--navy-deep)!important}
+.hub-card p{color:var(--text-sub)!important}
+.hub-card-foot{border-top-color:var(--border)!important;color:var(--text-muted)!important}
+.hub-card-go{color:var(--blue)!important}
+
+html[data-theme="dark"] .hub-card,
+html[data-theme="dark"] .hub-card.is-featured{
+  background:linear-gradient(180deg,#14223b 0%,#101c31 100%)!important;
+  border-color:#263959!important;
+  box-shadow:0 4px 16px rgba(0,0,0,0.22)!important;
+}
+html[data-theme="dark"] .hub-card.is-featured::before{background:linear-gradient(90deg,#2989c8,#56b2ec)}
+html[data-theme="dark"] .hub-card:hover,
+html[data-theme="dark"] .hub-card.is-featured:hover{
+  border-color:rgba(86,178,236,0.55)!important;
+  box-shadow:var(--card-shadow-hover)!important;
+}
+html[data-theme="dark"] .hub-card h3{color:#f8fafc!important}
+html[data-theme="dark"] .hub-card p{color:#a9b8cc!important}
+html[data-theme="dark"] .hub-card-foot{border-top-color:#263959!important;color:#8fa3be!important}
+html[data-theme="dark"] .hub-card-go{color:#56b2ec!important}
+
+/* Category icon boxes (muted, tasteful) */
+.hub-card-icon{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;background:var(--bg-blue-soft);transition:transform 0.16s ease}
+.hub-card:hover .hub-card-icon{transform:scale(1.06)}
+.hub-card[data-cat="policy"] .hub-card-icon{background:#eaf4fc}
+.hub-card[data-cat="finance"] .hub-card-icon{background:#eaf7f2}
+.hub-card[data-cat="housing"] .hub-card-icon{background:#eef1fb}
+.hub-card[data-cat="life"] .hub-card-icon{background:#fdf6e7}
+.hub-card[data-cat="official"] .hub-card-icon{background:#f1f5f9}
+html[data-theme="dark"] .hub-card[data-cat="policy"] .hub-card-icon{background:#173257}
+html[data-theme="dark"] .hub-card[data-cat="finance"] .hub-card-icon{background:#0d3b31}
+html[data-theme="dark"] .hub-card[data-cat="housing"] .hub-card-icon{background:#1f2854}
+html[data-theme="dark"] .hub-card[data-cat="life"] .hub-card-icon{background:#3d2b0d}
+html[data-theme="dark"] .hub-card[data-cat="official"] .hub-card-icon{background:#21314b}
+
+/* Badges dark mode */
+html[data-theme="dark"] .hub-card-badge{background:#1d2e4a!important;color:#cbd5e1!important;border-color:#2d4266!important}
+html[data-theme="dark"] .hub-card-badge.new,
+html[data-theme="dark"] .hub-card-badge.is-confirmed{background:rgba(16,185,129,0.16)!important;color:#6ee7b7!important;border-color:rgba(52,211,153,0.35)!important}
+html[data-theme="dark"] .hub-card-badge.hot,
+html[data-theme="dark"] .hub-card-badge.is-new{background:rgba(41,137,200,0.2)!important;color:#7dd3fc!important;border-color:rgba(86,178,236,0.4)!important}
+html[data-theme="dark"] .hub-card-badge.is-pending{background:rgba(245,158,11,0.16)!important;color:#fcd34d!important;border-color:rgba(251,191,36,0.35)!important}
+
+/* Star (Favorite / Pin) */
+.hub-card-top-right{display:inline-flex;align-items:center;gap:6px}
+.hub-fav-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.15s,color 0.15s,transform 0.15s,border-color 0.15s}
+.hub-fav-btn:hover{background:var(--warning-soft);color:#f59e0b;border-color:#fde68a;transform:scale(1.08)}
+.hub-fav-btn.is-fav{color:#f59e0b;background:var(--warning-soft);border-color:#fcd34d}
+html[data-theme="dark"] .hub-fav-btn{color:#7d91ad}
+html[data-theme="dark"] .hub-fav-btn.is-fav{color:#fbbf24;border-color:rgba(251,191,36,0.45)}
+.hub-fav-section{display:none;margin-bottom:24px;padding:16px 18px;border-radius:16px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.28)}
+.hub-fav-section.has-favs{display:block}
+.hub-fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+
+/* Command Palette Modal (Ctrl+K) */
+.cmdk-backdrop{position:fixed;inset:0;z-index:260;background:rgba(15,23,42,0.52);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 24px}
+.cmdk-backdrop.is-open{display:flex}
+.cmdk-dialog{width:100%;max-width:580px;border-radius:16px;background:var(--bg-surface);border:1px solid var(--border-strong);box-shadow:0 24px 60px rgba(0,0,0,0.34);overflow:hidden;animation:cmdkIn 0.16s ease-out}
+@keyframes cmdkIn{from{opacity:0;transform:translateY(-10px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cmdk-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.cmdk-input{flex:1;border:none!important;outline:none;background:transparent!important;color:var(--navy)!important;font-size:0.98rem;font-weight:600;padding:0!important}
+.cmdk-input::placeholder{color:var(--text-muted);font-weight:500}
+.cmdk-esc{font-size:0.72rem;font-weight:700;color:var(--text-muted);padding:3px 7px;border-radius:6px;background:var(--bg-muted);border:1px solid var(--border-strong);cursor:pointer}
+.cmdk-list{max-height:360px;overflow-y:auto;padding:8px}
+.cmdk-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:none;background:transparent;color:var(--text-main);text-align:left;cursor:pointer;transition:background 0.12s}
+.cmdk-item:hover,.cmdk-item.is-active{background:var(--bg-blue-soft)}
+.cmdk-item-icon{width:34px;height:34px;border-radius:9px;background:var(--bg-muted);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cmdk-item-meta{min-width:0;flex:1}
+.cmdk-item-name{font-size:0.9rem;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-item-desc{font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cmdk-item-badge{font-size:0.72rem;font-weight:700;color:var(--blue);background:var(--bg-blue-soft);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.cmdk-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-muted);font-size:0.74rem;color:var(--text-muted);font-weight:600}
+.cmdk-empty{padding:28px 16px;text-align:center;color:var(--text-muted);font-size:0.88rem}
+
+/* Dark mode polish for remaining global surfaces */
+html[data-theme="dark"] body{background:var(--bg-page)!important;color:var(--text-main)!important}
+html[data-theme="dark"] .tool-finder-bar,
+html[data-theme="dark"] .focus-topbar,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .calc-card,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .focus-share-btn,
+html[data-theme="dark"] .focus-back-btn,
+html[data-theme="dark"] .focus-action-btn,
+html[data-theme="dark"] .footer-btn,
+html[data-theme="dark"] .back-to-top-btn,
+html[data-theme="dark"] .recent-tool-chip{background:var(--bg-surface)!important;color:var(--text-main)!important;border-color:var(--border)!important}
+html[data-theme="dark"] .focus-action-btn.primary{background:var(--brand-sky)!important;border-color:var(--brand-sky)!important;color:#fff!important}
+html[data-theme="dark"] .tool-search-input,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:#0b1322!important;color:#f1f5f9!important;border-color:#2d4266!important}
+html[data-theme="dark"] .tool-cat-chip{background:#182742!important;color:#cbd5e1!important;border-color:#2d4266!important}
+html[data-theme="dark"] .tool-cat-chip.active{background:var(--brand-sky)!important;color:#fff!important;border-color:var(--brand-sky)!important}
+html[data-theme="dark"] .hub-cards-section,
+html[data-theme="dark"] .section-alt{background:var(--bg-page)!important}
+html[data-theme="dark"] .site-header .nav-links a{color:#cbd5e1!important}
+html[data-theme="dark"] .site-header .nav-links a:hover{background:#1a2b48!important;color:#fff!important}
+html[data-theme="dark"] .hub-empty-state{background:var(--bg-surface)!important;border-color:var(--border)!important;color:var(--text-sub)!important}
+html[data-theme="dark"] .footer-status-bar{background:rgba(41,137,200,0.14);border-color:rgba(86,178,236,0.34);color:#bae6fd}
+
+/* Footer status pill */
+.footer-status-bar{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--bg-blue-soft);border:1px solid var(--blue-border);font-size:0.78rem;font-weight:700;color:var(--brand-navy)}
+.footer-status-dot{width:8px;height:8px;border-radius:999px;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.2)}
+
+/* Responsive */
+@media (max-width:960px){
+  .hub-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-util-label,.header-util-kbd{display:none}
+}
+@media (max-width:520px){
+  .header-utils{margin-left:auto;margin-right:6px}
+  .hub-trust-strip{gap:8px}
+  .trust-pill{padding:9px 10px}
+}
+
 </style>
 </head>
 <body data-view="home">
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <!-- =========================================================
 상단 헤더
 ========================================================= -->
@@ -581,6 +800,12 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <span data-brand="name">요점로그</span>
 <span class="brand-sub">도구 허브</span>
 </a>
+<div class="header-utils">
+<button type="button" class="header-util-btn" id="cmdkOpenBtn" onclick="openCmdK()" aria-label="빠른 도구 검색 열기" title="빠른 도구 검색 (Ctrl+K)">
+<span aria-hidden="true">⌘</span><span class="header-util-label">빠른 검색</span><span class="header-util-kbd">Ctrl+K</span>
+</button>
+<button type="button" class="header-util-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleHubTheme()" aria-label="다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+</div>
 <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
 ☰
 </button>
@@ -607,10 +832,16 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <section class="hero hub-hero hub-home-only">
 <div class="container">
 <div class="hero-badge">● 무료 · 무가입 · 브라우저 로컬 실행 · 2026~2027 기준</div>
-<h1>필요한 도구만 쏙 골라 쓰는<br><span data-brand="name">요점로그</span> 도구 허브</h1>
+<h1>필요한 도구만 쏙 골라 쓰는<br><span class="hero-title-accent" data-brand="name">요점로그</span> 도구 허브</h1>
 <p class="hero-desc">
 정책 체크·청년미래적금·실손 점검·주거 진단·세무/부동산 계산기·2D 배치 플래너까지 카드를 누르면 해당 도구 하나만 집중 화면으로 깔끔하게 열립니다.
 </p>
+<div class="hub-trust-strip" aria-label="요점로그 도구 허브 요약">
+<div class="trust-pill"><span class="trust-pill-icon" aria-hidden="true">🧰</span><div><div class="trust-pill-val">17개 무료 도구</div><div class="trust-pill-lbl">계산기·진단·플래너</div></div></div>
+<div class="trust-pill"><span class="trust-pill-icon" aria-hidden="true">📋</span><div><div class="trust-pill-val">32건 정책 DB</div><div class="trust-pill-lbl">2026~2027 개정 반영</div></div></div>
+<div class="trust-pill"><span class="trust-pill-icon" aria-hidden="true">🔒</span><div><div class="trust-pill-val">로컬 즉시 계산</div><div class="trust-pill-lbl">서버 전송·가입 없음</div></div></div>
+<div class="trust-pill"><span class="trust-pill-icon" aria-hidden="true">⚡</span><div><div class="trust-pill-val">Ctrl+K 빠른 이동</div><div class="trust-pill-lbl">즐겨찾기·최근 기록</div></div></div>
+</div>
 <!-- 도구 검색 · 카테고리 필터 바 -->
 <div class="tool-finder-bar" id="tool-finder" aria-label="도구 검색 및 카테고리 필터">
 <div class="tool-finder-top" style="margin-bottom:0;">
@@ -636,6 +867,13 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 <!-- 메인 홈: 추천 도구 + 전체 도구 카드 허브 -->
 <section class="hub-cards-section hub-home-only" aria-label="도구 허브 카드 목록">
 <div class="container">
+<div class="hub-fav-section" id="hubFavSection" aria-label="즐겨찾기한 도구">
+<div class="hub-cards-head" style="margin-bottom:0;">
+<h2 class="hub-cards-title">★ 내가 즐겨찾기한 도구</h2>
+<span class="hub-cards-count" id="hubFavCount">0개</span>
+</div>
+<div class="hub-fav-grid" id="hubFavGrid"></div>
+</div>
 <div id="hubFeaturedBlock">
 <div class="hub-cards-head">
 <h2 class="hub-cards-title">인기 · 최신 추천 도구</h2>
@@ -2240,6 +2478,7 @@ body[data-view="home"] #official-links,body[data-view="home"] #blog-section,body
 생활·세무·부동산 정보를 핵심만 정리해 무료로 제공하는 개인 도구 허브입니다.
 모든 계산 결과와 2D 배치 결과는 <strong>참고용 모의 추정치</strong>이며 법적 효력을 갖지 않습니다. 실제 신고·계약 전에는 반드시 공식 기관 기준을 확인하세요.
 </p>
+<div class="footer-status-bar"><span class="footer-status-dot" aria-hidden="true"></span><span>최신 기준 반영: 2026-12-29 · 2027년 시행 법령 순차 업데이트</span></div>
 </div>
 <div class="footer-actions" id="footerActions">
 <a href="https://yojeomlog.blogspot.com" target="_blank" rel="noopener noreferrer" class="footer-btn" data-link="blogUrl">블로그 ↗</a>
@@ -5883,6 +6122,289 @@ renderFreelancerTax2027();
     document.addEventListener('DOMContentLoaded', renderRecentTools);
   } else {
     renderRecentTools();
+  }
+})();
+</script>
+
+
+<!-- v3.0 Quick Command Palette (Ctrl+K) -->
+<div class="cmdk-backdrop" id="cmdkBackdrop" role="dialog" aria-modal="true" aria-label="빠른 도구 검색" onclick="if(event.target===this) closeCmdK();">
+  <div class="cmdk-dialog">
+    <div class="cmdk-head">
+      <span aria-hidden="true" style="font-size:1.05rem;">🔎</span>
+      <input type="text" class="cmdk-input" id="cmdkInput" placeholder="찾으시는 도구를 입력하세요 (예: 프리랜서, 양도세, 청약, 평면도)" autocomplete="off">
+      <button type="button" class="cmdk-esc" onclick="closeCmdK()">ESC</button>
+    </div>
+    <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+    <div class="cmdk-foot">
+      <span>↑↓ 이동 · Enter 열기 · Esc 닫기</span>
+      <span id="cmdkCount">0개 도구</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var THEME_KEY = 'yl_hub_theme_v1';
+  var FAV_KEY = 'yl_hub_favs_v1';
+  var cmdkActiveIdx = 0;
+  var cmdkFiltered = [];
+
+  /* ---- 1) Theme (Light / Dark) ---- */
+  function applyTheme(theme) {
+    var dark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    }
+  }
+  window.toggleHubTheme = function () {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    if (typeof window.showHubToast === 'function') {
+      window.showHubToast(next === 'dark' ? '다크 모드를 켰어요.' : '라이트 모드로 바꿨어요.');
+    }
+  };
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      saved = 'dark';
+    }
+    applyTheme(saved || 'light');
+  })();
+
+  /* ---- 2) Scroll progress bar ---- */
+  var progBar = document.getElementById('scrollProgress');
+  function updateProgress() {
+    if (!progBar) return;
+    var doc = document.documentElement;
+    var top = window.scrollY || doc.scrollTop || 0;
+    var max = (doc.scrollHeight - doc.clientHeight) || 1;
+    var pct = Math.max(0, Math.min(100, (top / max) * 100));
+    progBar.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---- 3) Favorites (Pin stars on cards) ---- */
+  function readFavs() {
+    try {
+      var raw = localStorage.getItem(FAV_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveFavs(arr) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function toggleFav(toolId) {
+    var list = readFavs();
+    var idx = list.indexOf(toolId);
+    var added = false;
+    if (idx >= 0) { list.splice(idx, 1); }
+    else { list.unshift(toolId); added = true; }
+    saveFavs(list);
+    decorateAllCards();
+    renderFavSection();
+    if (typeof window.showHubToast === 'function') {
+      window.showHubToast(added ? '즐겨찾기에 추가했어요.' : '즐겨찾기에서 뺐어요.');
+    }
+  }
+  function renderFavSection() {
+    var sec = document.getElementById('hubFavSection');
+    var grid = document.getElementById('hubFavGrid');
+    var cnt = document.getElementById('hubFavCount');
+    if (!sec || !grid || typeof TOOL_DIRECTORY === 'undefined') return;
+    var favs = readFavs()
+      .map(function (id) { return TOOL_DIRECTORY.find(function (t) { return t.id === id; }); })
+      .filter(Boolean);
+    if (!favs.length) {
+      sec.classList.remove('has-favs');
+      grid.innerHTML = '';
+      if (cnt) cnt.textContent = '0개';
+      return;
+    }
+    if (cnt) cnt.textContent = favs.length + '개';
+    grid.innerHTML = '';
+    favs.forEach(function (t) {
+      if (typeof createHubCardElement === 'function') {
+        var el = createHubCardElement(t, false);
+        decorateCard(el);
+        grid.appendChild(el);
+      }
+    });
+    sec.classList.add('has-favs');
+  }
+  function decorateCard(card) {
+    if (!card || typeof TOOL_DIRECTORY === 'undefined') return;
+    var id = card.getAttribute('data-tool-card');
+    if (!id) return;
+    var tool = TOOL_DIRECTORY.find(function (t) { return t.id === id; });
+    if (tool && tool.cat) card.setAttribute('data-cat', tool.cat);
+    var top = card.querySelector('.hub-card-top');
+    if (!top) return;
+    var existing = top.querySelector('.hub-fav-btn');
+    var isFav = readFavs().indexOf(id) >= 0;
+    if (existing) {
+      existing.classList.toggle('is-fav', isFav);
+      existing.textContent = isFav ? '★' : '☆';
+      existing.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      return;
+    }
+    var badge = top.querySelector('.hub-card-badge');
+    var wrap = document.createElement('span');
+    wrap.className = 'hub-card-top-right';
+    if (badge) wrap.appendChild(badge);
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'hub-fav-btn' + (isFav ? ' is-fav' : '');
+    star.textContent = isFav ? '★' : '☆';
+    star.title = isFav ? '즐겨찾기 해제' : '즐겨찾기에 추가';
+    star.setAttribute('aria-label', (tool ? tool.name + ' ' : '') + '즐겨찾기');
+    star.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    star.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFav(id);
+    });
+    wrap.appendChild(star);
+    top.appendChild(wrap);
+  }
+  function decorateAllCards() {
+    document.querySelectorAll('#hubFeaturedGrid .hub-card, #toolHubCardsGrid .hub-card, #hubFavGrid .hub-card').forEach(decorateCard);
+  }
+
+  // Wrap renderToolHubCards so newly filtered cards also get color tint + star button
+  if (typeof window.renderToolHubCards === 'function') {
+    var origRender = window.renderToolHubCards;
+    window.renderToolHubCards = function () {
+      origRender.apply(this, arguments);
+      decorateAllCards();
+    };
+  }
+
+  /* ---- 4) Command Palette (Ctrl+K / Cmd+K) ---- */
+  function renderCmdKList(query) {
+    var listEl = document.getElementById('cmdkList');
+    var cntEl = document.getElementById('cmdkCount');
+    if (!listEl || typeof TOOL_DIRECTORY === 'undefined') return;
+    var q = String(query || '').trim().toLowerCase();
+    cmdkFiltered = TOOL_DIRECTORY.filter(function (t) {
+      if (!q) return true;
+      return (t.name + ' ' + (t.desc || '') + ' ' + (t.keywords || '') + ' ' + (t.cat || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    if (cmdkActiveIdx >= cmdkFiltered.length) cmdkActiveIdx = 0;
+    if (cntEl) cntEl.textContent = cmdkFiltered.length + '개 도구';
+    listEl.innerHTML = '';
+    if (!cmdkFiltered.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cmdk-empty';
+      empty.textContent = '일치하는 도구가 없어요. 다른 키워드로 검색해 보세요.';
+      listEl.appendChild(empty);
+      return;
+    }
+    cmdkFiltered.forEach(function (t, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmdk-item' + (i === cmdkActiveIdx ? ' is-active' : '');
+      btn.setAttribute('role', 'option');
+      btn.innerHTML =
+        '<span class="cmdk-item-icon">' + (t.icon || '🔧') + '</span>' +
+        '<span class="cmdk-item-meta">' +
+          '<div class="cmdk-item-name"></div>' +
+          '<div class="cmdk-item-desc"></div>' +
+        '</span>' +
+        (t.badge ? '<span class="cmdk-item-badge"></span>' : '');
+      btn.querySelector('.cmdk-item-name').textContent = t.name;
+      btn.querySelector('.cmdk-item-desc').textContent = t.desc || '';
+      var bEl = btn.querySelector('.cmdk-item-badge');
+      if (bEl) bEl.textContent = t.badge;
+      btn.addEventListener('mouseenter', function () {
+        cmdkActiveIdx = i;
+        updateCmdKActive();
+      });
+      btn.addEventListener('click', function () {
+        closeCmdK();
+        if (typeof openToolView === 'function') openToolView(t.id, true);
+      });
+      listEl.appendChild(btn);
+    });
+  }
+  function updateCmdKActive() {
+    var items = document.querySelectorAll('#cmdkList .cmdk-item');
+    items.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === cmdkActiveIdx);
+      if (i === cmdkActiveIdx && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  window.openCmdK = function () {
+    var bd = document.getElementById('cmdkBackdrop');
+    var inp = document.getElementById('cmdkInput');
+    if (!bd || !inp) return;
+    bd.classList.add('is-open');
+    inp.value = '';
+    cmdkActiveIdx = 0;
+    renderCmdKList('');
+    setTimeout(function () { inp.focus(); }, 20);
+  };
+  window.closeCmdK = function () {
+    var bd = document.getElementById('cmdkBackdrop');
+    if (bd) bd.classList.remove('is-open');
+  };
+
+  var cmdkInput = document.getElementById('cmdkInput');
+  if (cmdkInput) {
+    cmdkInput.addEventListener('input', function () {
+      cmdkActiveIdx = 0;
+      renderCmdKList(cmdkInput.value);
+    });
+    cmdkInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cmdkFiltered.length) { cmdkActiveIdx = (cmdkActiveIdx + 1) % cmdkFiltered.length; updateCmdKActive(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cmdkFiltered.length) { cmdkActiveIdx = (cmdkActiveIdx - 1 + cmdkFiltered.length) % cmdkFiltered.length; updateCmdKActive(); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        var picked = cmdkFiltered[cmdkActiveIdx];
+        if (picked) {
+          closeCmdK();
+          if (typeof openToolView === 'function') openToolView(picked.id, true);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCmdK();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
+      e.preventDefault();
+      var bd = document.getElementById('cmdkBackdrop');
+      if (bd && bd.classList.contains('is-open')) closeCmdK();
+      else openCmdK();
+    } else if (e.key === 'Escape') {
+      var bd2 = document.getElementById('cmdkBackdrop');
+      if (bd2 && bd2.classList.contains('is-open')) closeCmdK();
+    }
+  });
+
+  /* ---- Initial decorate ---- */
+  function initV3() {
+    decorateAllCards();
+    renderFavSection();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV3);
+  } else {
+    initV3();
   }
 })();
 </script>
